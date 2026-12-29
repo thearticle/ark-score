@@ -56,6 +56,23 @@ footer{text-align:center;font-size:12px;color:#597069}
 <div class="flex" id="actions"><label>Take photo<input hidden type="file" capture="environment" accept="image/*"></label><label>Choose image<input hidden type="file" accept="image/*"></label></div>
 </section>
 <section>
+<details id="ai" style="margin:0">
+<summary>Scan all players with Routr AI</summary>
+<p>Choose a board photo above. Only pressing Send uploads a resized copy to Routr and its model provider. API charges may apply. The key is kept in this tab until reload.</p>
+<input type="password" autocomplete="off" id="key" placeholder="Routr API key" aria-label="Routr API key">
+<p>Vision model ID</p>
+<input id="model" list="models" value="glm-5.3-flash-mod" aria-label="Vision model ID">
+<datalist id="models"><option value="glm-5.3-flash-mod"><option value="glm-5.3-flashx-mod"><option value="claude-opus-4.7"></datalist>
+<div class="flex" style="margin-top:12px"><button id="send" style="background:#d3f583">Send photo to Routr</button><button id="forget">Clear key</button></div>
+<p id="message" role="status"></p>
+<div id="draft" hidden>
+<div class="row"><span>Color</span><span>Appeal</span><span>Target</span><span></span></div>
+<div id="suggestions"></div>
+<button id="apply">Replace scorecard</button>
+</div>
+</details>
+</section>
+<section>
 <div id="review" hidden>
 <div class="flex"><canvas id="patch"></canvas><input id="value" inputmode="numeric" aria-label="Detected number"><button id="accept">Use value</button></div>
 <div class="flex">Crop size<input type="range" min="2" max="25" value="7" style="width:60%" id="size"></div>
@@ -71,8 +88,9 @@ footer{text-align:center;font-size:12px;color:#597069}
 <p>For a tie, the player who supported more conservation projects wins. If still tied, share the win.</p>
 <a href="https://capstone-games.com/wp-content/uploads/2021/10/Arche-Nova_Rules_EN.pdf#page=18">Original scoring rules ↗</a></details>
 </section>
-<footer>Unofficial fan tool · Photos stay on your device<br>Scores saved in this browser · <a href="https://github.com/thearticle/ark-score">Source</a></footer>
+<footer>Unofficial fan tool · Local OCR · Optional Routr upload<br>Scores saved in this browser · <a href="https://github.com/thearticle/ark-score">Source</a></footer>
 </main>
 <script src="lib/tesseract.min.js"></script>
 <script src="app.js"></script>
-</html>
+<script src="routr.js"></script></html>
+

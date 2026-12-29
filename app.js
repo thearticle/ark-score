@@ -57,6 +57,7 @@ document.querySelectorAll('[type=file]').forEach(el=>el.onchange=async()=>{
  const file=el.files[0]
  if(!file)return
  el.value=''
+ photo.hidden=true; $('intro').hidden=false
  const id=++job
  review.hidden=true
  try{
@@ -111,3 +112,4 @@ $('accept').onclick=()=>{
  if(next>=0)photo.scrollIntoView({block:'center'})
 }
 render()
+
