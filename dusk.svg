@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 720 420">
+<defs>
+<linearGradient id="sky" x2="0" y2="1">
+<stop stop-color="#407c7a"/><stop offset=".36" stop-color="#ffab6d"/><stop offset=".62" stop-color="#ffda86"/><stop offset="1" stop-color="#c46844"/>
+</linearGradient>
+<radialGradient id="glow"><stop stop-color="#ffe794"/><stop offset="1" stop-color="#ff985b" stop-opacity="0"/></radialGradient>
+<filter id="grain"><feTurbulence baseFrequency=".47" numOctaves="3" stitchTiles="stitch"/></filter>
+<g id="tree">
+<path d="M-11 0Q0-29-5-68L-43-102-84-116-42-107-9-83-20-116-7-96 0-75 24-110 9-78 64-112 36-88 6-65Q-1-30 11 0"/>
+<path d="M-110-110q-4-5 9-8 1-7 16-6 3-8 21-6 2-8 19-6 5-6 22-5 8-10 22-6 11-4 24 4 16-2 22 5 16-2 21 9 22-2 24 6 19 0 15 11 11 9-24 7-6 5-15 2-7 8-20 3l-14-7-23 2-10-4-10 5-29-1-16 8-10-5-18 3-5-6-25 1z"/>
+</g>
+<g id="elephant">
+<path d="M-5-77Q-14-96-31-89C-52-104-80-103-98-87Q-119-79-117-51L-121-30-118-22-115-31-113-58Q-109-37-102-31L-111-9-105-2-93-2-82-32-77-1H-60L-64-31Q-55-25-41-30L-43-1H-26L-25-32-13-6 1-8-13-45Q-10-48-7-48C0-18-5-10 8-7Q19-5 20-19L16-19Q9-5 7-22L2-66Z"/>
+<path fill="#275054" d="M-24-86Q-54-99-53-74L-42-49Q-30-40-23-68Q-34-42-40-54L-50-75Q-51-94-24-86"/>
+<path fill="#ffe4a1" d="M-14-50Q2-45 17-56Q5-40-14-50"/>
+<circle cx="-11" cy="-67" r="1.4" fill="#ffdd8c"/>
+</g>
+<path id="bird" d="M-13-5Q-7-7 0 0Q5-9 14-8Q6-6 0 4Q-7-4-13-5"/>
+</defs>
+<path fill="url(#sky)" d="M0 0H720V420H0z"/>
+<circle cx="492" cy="186" r="275" fill="url(#glow)"/>
+<circle cx="492" cy="186" r="99" fill="#fff2b2"/>
+<path fill="#ffcb8f" opacity=".65" d="M255 152l102-9 92 8zM471 122l152-12 97 9zM280 182l107-8 141 10z"/>
+<path fill="#cc7652" d="M0 208L152 93 367 225 431 204 500 232 614 190 720 164V420H0"/>
+<path fill="#995755" d="M0 102L310 244 381 220 479 256 654 210 720 224V420H0"/>
+<path fill="#485c59" d="M0 186Q171 172 328 259T720 231V420H0"/>
+<path fill="#eaaa63" d="M0 294Q214 268 437 293T720 270V420H0"/>
+<g fill="#354f4c"><use xlink:href="#tree" transform="translate(350 289) scale(.45)"/><use xlink:href="#tree" transform="translate(302 290) scale(.22)"/><use xlink:href="#tree" transform="translate(577 297) scale(.29)"/></g>
+<g fill="#102f30">
+<use xlink:href="#tree" transform="translate(683 345) scale(2.1 1.85)"/>
+<use xlink:href="#bird" transform="translate(404 88) rotate(-10)"/>
+<use xlink:href="#bird" transform="translate(370 113) scale(.64)"/>
+<use xlink:href="#bird" transform="translate(446 64) scale(.6)"/>
+<use xlink:href="#elephant" transform="translate(552 326) scale(-1.06 1.06)"/>
+<use xlink:href="#elephant" transform="translate(465 334) scale(-.57 .57)"/>
+<path d="M0 299Q248 369 524 325T720 306V420H0"/>
+</g>
+<path fill="#081f22" d="M0 420V102L93 306 67 198 142 319 126 241 199 343 254 355 212 303 282 352 268 315 320 367Q491 387 612 340L657 283 638 332 700 253 677 319 720 266V420Z"/>
+<path filter="url(#grain)" opacity=".14" d="M0 0H720V420H0z"/>
+</svg>

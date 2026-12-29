@@ -3,67 +3,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ark Score · Ark Nova</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#f6f4eb;color:#143f34;font:16px/1.45 system-ui}
-main{max-width:720px;margin:auto;padding:20px 15px}
-header{display:flex;align-items:center;justify-content:space-between}
-small,b{font:bold 11px system-ui;letter-spacing:2px}
-h1,h2,p{margin:0}
-h1{font: bold 38px Georgia;letter-spacing:-2px}
-h2{font: bold 23px Georgia}
-button,label{cursor:pointer;color:inherit;background:#e2ebdf;border:0;border-radius:13px;padding:12px;font:bold 14px system-ui;text-align:center}
-button:hover,label:hover{filter:brightness(.94)}
-section{background:white;border-radius:22px;padding:16px;margin:16px 0;box-shadow:0 3px 9px #20332209}
-#scan{background:#103f35;color:white;overflow:hidden;padding:0}
-#intro{background:linear-gradient(transparent,#17554a);position:relative;padding:23px 18px 14px}
-svg{position:absolute;right:0;bottom:0;width:38%;height:100%}
-p{font-size:14px;color:#597069;margin:7px 0}
-#intro p{color:#d8e9de;width:61%}
-.flex{display:flex;gap:9px;align-items:center;justify-content:space-between}
-#actions{padding:14px}
-#actions>*{flex:1;color:#123e32}
-label:first-child,#accept{background:#d3f583}
-.row{display:grid;grid-template-columns:1.35fr 1fr 1fr .7fr;gap:6px;margin:10px 0;align-items:center;text-align:center;font-size:13px;font-weight:600}
-input{font:600 16px system-ui;min-width:0;width:100%;background:#f4f6f2;border:2px solid transparent;color:inherit;text-align:center;padding:11px 0;border-radius:10px}
-.chosen{border-color:#228272;background:#edf9da}
-output{font:bold 21px Georgia}
-#rank{background:#eff5dc;border-radius:14px;padding:14px;margin-top:15px;font-weight:650;overflow-wrap:anywhere}
-#photo{display:block;width:100%;cursor:crosshair}
-#review{padding:12px;background:#e6efe7;border-radius:14px;margin-bottom:15px}
-#patch{width:95px;height:60px;object-fit:contain}
-#value{width:74px;background:white}
-details{font-size:14px;margin:16px 4px}
-summary{cursor:pointer;font-weight:bold}
-a{color:inherit}
-footer{text-align:center;font-size:12px;color:#597069}
-[hidden]{display:none!important}
-</style>
+<meta name="theme-color" content="#071c1d">
+<link rel="stylesheet" href="style.css">
 <main>
-<header><div><small>ARK NOVA</small><h1>Ark Score</h1></div><button id="reset">New game</button></header>
+<header>
+<div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#faca7c"/><path fill="#092628" stroke="none" d="M6 34L20 9l8 14 5-9 10 20H30L20 18l-9 16zm10 0 5-9 5 9z"/></svg><h1>Ark Score</h1></div>
+<button id="reset"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6"/></svg>New game</button>
+</header>
+<div class="layout">
+<div class="left">
 <section id="scan">
 <div id="intro">
-<svg viewBox="0 0 160 144" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
-<circle cx="100" cy="76" r="53" fill="#ffbb67"/>
-<path fill="#67aa89" d="M0 144L64 83l26 16 42-57 30 22v80"/>
-<path fill="#35836a" d="M0 144Q95 87 165 103v45"/>
-<path fill="#103f35" d="M0 144q78-28 160-17v17M94 135l5-60-22-16 4-2 18 11-1-20h5l1 16 20-22 3 4-22 27 2 62"/>
-<g fill="#103f35"><ellipse cx="97" cy="43" rx="45" ry="11"/><ellipse cx="77" cy="53" rx="42" ry="10"/><ellipse cx="128" cy="49" rx="31" ry="10"/><ellipse cx="94" cy="36" rx="23" ry="8"/></g>
-<path stroke="#103f35" fill="none" stroke-width="2" d="M14 42l6 3 6-5m-1-13 6 3 7-6"/>
-</svg>
-<h2>Scan the board</h2><p>Apply final bonuses, then take a close-up of the scoring tracks.</p></div>
+<small>ARK NOVA &nbsp; / &nbsp; FINAL SCORING</small>
+<h2>Scan the<br>board</h2>
+<p>Apply final bonuses, then photograph the scoring tracks.</p></div>
 <canvas id="photo" hidden></canvas>
-<div class="flex" id="actions"><label>Take photo<input hidden type="file" capture="environment" accept="image/*"></label><label>Choose image<input hidden type="file" accept="image/*"></label></div>
+<div class="flex" id="actions"><label tabindex="0" role="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg>Take photo<input hidden type="file" capture="environment" accept="image/*"></label><label tabindex="0" role="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3z M3 17l6-6 5 5 3-3 4 4 M16 9h.1"/></svg>Choose image<input hidden type="file" accept="image/*"></label></div>
 </section>
 <section>
 <details id="ai" style="margin:0">
-<summary>Scan all players with Routr AI</summary>
+<summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 3Q10 12 2 13Q10 13 10 22Q11 13 19 13Q11 12 10 3 M19 2v6 M16 5h6"/></svg>Scan all players with Routr AI</summary>
 <p>Choose a board photo above. Only pressing Send uploads a resized copy to Routr and its model provider. API charges may apply. The key is kept in this tab until reload.</p>
 <input type="password" autocomplete="off" id="key" placeholder="Routr API key" aria-label="Routr API key">
 <p>Vision model ID</p>
 <input id="model" list="models" value="glm-5.3-flash-mod" aria-label="Vision model ID">
 <datalist id="models"><option value="glm-5.3-flash-mod"><option value="glm-5.3-flashx-mod"><option value="claude-opus-4.7"></datalist>
-<div class="flex" style="margin-top:12px"><button id="send" style="background:#d3f583">Send photo to Routr</button><button id="forget">Clear key</button></div>
+<div class="flex" style="margin-top:12px"><button id="send">Send photo to Routr</button><button id="forget">Clear key</button></div>
 <p id="message" role="status"></p>
 <div id="draft" hidden>
 <div class="row"><span>Color</span><span>Appeal</span><span>Target</span><span></span></div>
@@ -72,23 +37,24 @@ footer{text-align:center;font-size:12px;color:#597069}
 </div>
 </details>
 </section>
-<section>
+</div>
+<section id="card">
 <div id="review" hidden>
 <div class="flex"><canvas id="patch"></canvas><input id="value" inputmode="numeric" aria-label="Detected number"><button id="accept">Use value</button></div>
 <div class="flex">Crop size<input type="range" min="2" max="25" value="7" style="width:60%" id="size"></div>
 </div>
-<div class="flex"><h2>Scorecard</h2><button id="add">+ Player</button></div>
+<div class="flex"><h2>Scorecard</h2><button id="add">+ Add player</button></div>
 <p id="status" role="status">Enter the two appeal numbers or use a photo.</p>
 <div class="row"><span>Player</span><span>Appeal</span><span>Target</span><span>VP</span></div>
 <div id="rows"></div>
 <button id="remove">− Last player</button>
-<div id="rank" aria-live="polite"></div>
-<details open><summary>Where do I find the target?</summary>
+<div class="result"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4h10v6a5 5 0 0 1-10 0z M7 6H3q0 6 5 6 M17 6h4q0 6-5 6 M12 15v5 M8 20h8"/></svg><div id="rank" aria-live="polite"></div><progress id="progress" value="0" max="2"></progress></div>
+<details><summary>Where do I find the target?</summary>
 <p>Find your conservation marker. Read the lowest appeal number in its scoring area. Use that as your target, not the conservation points. Subtract the target from your final appeal to get victory points.</p>
 <p>For a tie, the player who supported more conservation projects wins. If still tied, share the win.</p>
 <a href="https://capstone-games.com/wp-content/uploads/2021/10/Arche-Nova_Rules_EN.pdf#page=18">Original scoring rules ↗</a></details>
 </section>
-<footer>Unofficial fan tool · Local OCR · Optional Routr upload<br>Scores saved in this browser · <a href="https://github.com/thearticle/ark-score">Source</a></footer>
+</div><footer>Unofficial Ark Nova companion &nbsp; · &nbsp; Scores saved locally &nbsp; · &nbsp; <a href="https://github.com/thearticle/ark-score">Source</a></footer>
 </main>
 <script src="lib/tesseract.min.js"></script>
 <script src="app.js"></script>

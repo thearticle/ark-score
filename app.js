@@ -9,13 +9,21 @@ function select(i){
  fields().forEach((el,j)=>el.classList.toggle('chosen',i===j))
  if(!photo.hidden)$('status').textContent='Tap the '+(i%2?'target':'appeal')+' number in the photo for '+(players[i>>1][0]||'Player '+((i>>1)+1))+'. Check the crop before saving.'
 }
+const markers=new Map(Object.entries({blue:'#6abff3',red:'#ff8672',yellow:'#ffc653',green:'#80d7a4',black:'#111',white:'#fff',purple:'#cc9dff',orange:'#ffa15c'}))
 function tally(){
+ document.querySelectorAll('.pin').forEach((pin,i)=>{
+  const color=markers.get(players[i][0]?.trim().toLowerCase())
+  pin.style.backgroundColor=color||''
+  pin.style.boxShadow=color?'0 0 0 1px #ffffff55':''
+ })
  try{localStorage.arkScores=JSON.stringify(players)}catch{}
  const scores=players.map(([name,a,t],i)=>{
   const score=valid(a)&&valid(t)?a-t:null
   $('rows').children[i].lastChild.textContent=score??'–'
   return score
  })
+ $('progress').max=players.length
+ $('progress').value=scores.filter(n=>n!==null).length
  const high=Math.max(...scores)
  const leaders=players.map(([name],i)=>scores[i]===high?name||'Player '+(i+1):null).filter(Boolean)
  $('rank').textContent=players.some(p=>p.slice(1).some(n=>n&&!valid(n)))?'Enter numbers from 0 to 113.':
@@ -39,7 +47,9 @@ function render(){
    el.oninput=()=>{p[j]=el.value;tally()}
    row.append(el)
   })
-  row.append(document.createElement('output'))
+  const pin=document.createElement('span')
+  pin.className='pin'
+  row.append(pin,document.createElement('output'))
   $('rows').append(row)
  })
  $('remove').hidden=players.length===1
@@ -113,3 +123,5 @@ $('accept').onclick=()=>{
 }
 render()
 
+
+document.querySelectorAll('#actions label').forEach(label=>label.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();label.click()}})
